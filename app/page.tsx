@@ -1,5 +1,7 @@
-import { GitBranch, Layers, Network, ScanSearch, ShieldCheck, Workflow } from "lucide-react"
+import { FlaskConical, GitBranch, Layers, Network, ScanSearch, ShieldCheck, Wand2, Workflow } from "lucide-react"
+import Link from "next/link"
 import { SpecUploader } from "@/components/home/spec-uploader"
+import { ThemeControls } from "@/components/theme/theme-controls"
 
 const FEATURES = [
   {
@@ -38,6 +40,18 @@ const FEATURES = [
     description: "Layered, tree, circular, force-directed, swimlane, domain-driven and more — switch instantly.",
     color: "text-node-database",
   },
+  {
+    icon: FlaskConical,
+    title: "Manual API tester",
+    description: "Send real requests with pre-filled parameters, credentials, and schema-generated bodies — for REST, GraphQL, raw HTTP, and WebSocket.",
+    color: "text-node-cache",
+  },
+  {
+    icon: Wand2,
+    title: "Orval code generation",
+    description: "Generate typed clients and hooks for fetch, axios, React/Vue/Svelte/Solid Query, SWR, Angular, Zod, Hono, and MCP — plus runnable auto-test suites.",
+    color: "text-node-queue",
+  },
 ]
 
 export default function HomePage() {
@@ -50,14 +64,17 @@ export default function HomePage() {
           </div>
           <span className="text-sm font-semibold tracking-tight text-foreground">SwaggerFlow</span>
         </div>
-        <a
-          href="https://spec.openapis.org/oas/latest.html"
-          target="_blank"
-          rel="noreferrer"
-          className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-        >
-          OpenAPI 3.x & Swagger 2.0
-        </a>
+        <div className="flex items-center gap-3">
+          <ThemeControls />
+          <a
+            href="https://spec.openapis.org/oas/latest.html"
+            target="_blank"
+            rel="noreferrer"
+            className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            OpenAPI 3.x & Swagger 2.0
+          </a>
+        </div>
       </header>
 
       <section className="mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-14 md:pt-20">
@@ -92,6 +109,39 @@ export default function HomePage() {
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{feature.description}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section aria-label="Developer tools" className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="mb-6 flex items-center gap-2">
+          <span className="size-1.5 rounded-full bg-node-queue" aria-hidden />
+          <h2 className="text-sm font-semibold text-foreground">From diagram to shipped code</h2>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Link
+            href="/tester"
+            className="group rounded-xl border border-border bg-card/50 p-5 backdrop-blur transition-colors hover:border-primary/30"
+          >
+            <FlaskConical className="size-5 text-node-cache" aria-hidden />
+            <h3 className="mt-3 text-sm font-semibold text-foreground">API Tester</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              Test endpoints live — path &amp; query params, headers, auth schemes, schema-generated bodies,
+              GraphQL, raw HTTP and WebSocket, request history &amp; saved requests, and one-click smoke tests.
+            </p>
+            <span className="mt-3 inline-block text-xs text-primary group-hover:underline">Open the tester →</span>
+          </Link>
+          <Link
+            href="/codegen"
+            className="group rounded-xl border border-border bg-card/50 p-5 backdrop-blur transition-colors hover:border-primary/30"
+          >
+            <Wand2 className="size-5 text-node-queue" aria-hidden />
+            <h3 className="mt-3 text-sm font-semibold text-foreground">Code Generator</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              Generate type-safe clients and hooks with Orval under the hood — fetch, axios, React/Vue/Svelte/Solid
+              Query, SWR, Angular, Zod, Hono servers, and MCP — plus runnable auto-test suites and reproducible configs.
+            </p>
+            <span className="mt-3 inline-block text-xs text-primary group-hover:underline">Generate code →</span>
+          </Link>
         </div>
       </section>
 

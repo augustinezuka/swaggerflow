@@ -1,6 +1,7 @@
 "use client"
 
-import { X } from "lucide-react"
+import Link from "next/link"
+import { FlaskConical, X } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -75,6 +76,13 @@ export function DetailPanel({ project }: { project: SwaggerFlowProject }) {
 
           {ep && (
             <>
+              <Link
+                href={`/tester?ep=${encodeURIComponent(ep.id)}`}
+                className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border bg-primary/10 px-2.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+              >
+                <FlaskConical className="size-3.5" aria-hidden />
+                Test this endpoint
+              </Link>
               <Separator />
               {ep.parameters.length > 0 && (
                 <section aria-label="Parameters">

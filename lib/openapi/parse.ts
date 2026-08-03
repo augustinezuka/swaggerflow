@@ -270,6 +270,7 @@ function parseSecuritySchemes(doc: any): ParsedSecurityScheme[] {
       scheme: s.scheme,
       bearerFormat: s.bearerFormat,
       in: s.in,
+      headerName: s.type === "apiKey" ? s.name : undefined,
       flows: s.flows ? Object.keys(s.flows) : undefined,
       description: s.description,
       usedByEndpoints: [],

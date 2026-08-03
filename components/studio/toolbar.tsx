@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Check,
   Download,
+  FlaskConical,
   Grid3x3,
   LayoutGrid,
   Lock,
@@ -15,11 +16,14 @@ import {
   Magnet,
   Network,
   Search,
+  Wand2,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { ThemeControls } from "@/components/theme/theme-controls"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -56,7 +60,8 @@ export function StudioToolbar({ project }: { project: SwaggerFlowProject }) {
       if (format === "png") {
         const el = document.querySelector<HTMLElement>(".react-flow__viewport")
         if (!el) return
-        const dataUrl = await toPng(el, { backgroundColor: "#0B0F17", pixelRatio: 2 })
+        const bg = getComputedStyle(document.documentElement).getPropertyValue("--background").trim() || "#0B0F17"
+        const dataUrl = await toPng(el, { backgroundColor: bg, pixelRatio: 2 })
         downloadDataUrl(`${slug}-architecture.png`, dataUrl)
         return
       }
@@ -114,7 +119,9 @@ export function StudioToolbar({ project }: { project: SwaggerFlowProject }) {
               }
             />
             <DropdownMenuContent align="start">
-              <DropdownMenuLabel>Layout engine</DropdownMenuLabel>
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Layout engine</DropdownMenuLabel>
+              </DropdownMenuGroup>
               {LAYOUTS.map(([mode, label]) => (
                 <DropdownMenuItem key={mode} onClick={() => setLayoutMode(mode)}>
                   <span className="flex-1">{label}</span>
@@ -173,7 +180,22 @@ export function StudioToolbar({ project }: { project: SwaggerFlowProject }) {
         </>
       )}
 
-      <div className="ml-auto">
+      <div className="ml-auto flex items-center gap-1.5">
+        <ThemeControls />
+        <Link
+          href="/tester"
+          className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+        >
+          <FlaskConical className="size-3.5" aria-hidden />
+          <span className="hidden sm:inline">Tester</span>
+        </Link>
+        <Link
+          href="/codegen"
+          className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+        >
+          <Wand2 className="size-3.5" aria-hidden />
+          <span className="hidden sm:inline">Codegen</span>
+        </Link>
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
@@ -184,7 +206,9 @@ export function StudioToolbar({ project }: { project: SwaggerFlowProject }) {
             }
           />
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Export diagram</DropdownMenuLabel>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>Export diagram</DropdownMenuLabel>
+            </DropdownMenuGroup>
             <DropdownMenuItem onClick={() => exportAs("png")}>PNG image</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => exportAs("mermaid")}>Mermaid</DropdownMenuItem>

@@ -73,6 +73,7 @@ export interface ParsedSecurityScheme {
   scheme?: string // bearer | basic
   bearerFormat?: string
   in?: string
+  headerName?: string // for apiKey: the actual header/query name
   flows?: string[]
   description?: string
   usedByEndpoints: string[]

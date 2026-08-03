@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import { ThemeProvider } from '@/components/theme/theme-provider'
 import './globals.css'
 
 const _geistSans = Geist({ subsets: ['latin'] })
@@ -31,9 +32,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
+  colorScheme: 'light dark',
   themeColor: '#0B0F17',
 }
+
+const THEME_BOOTSTRAP = `try{var t=localStorage.getItem('swaggerflow:theme');var p=localStorage.getItem('swaggerflow:primary');var r=document.documentElement;if(t==='light'){r.classList.remove('dark');r.classList.add('light')}else{r.classList.add('dark');r.classList.remove('light')}if(p&&/^#[0-9a-f]{6}$/i.test(p)){r.style.setProperty('--primary',p);r.style.setProperty('--ring',p);r.style.setProperty('--chart-1',p);r.style.setProperty('--sidebar-primary',p);r.style.setProperty('--sidebar-ring',p)}}catch(e){}`
 
 export default function RootLayout({
   children,
@@ -41,9 +44,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark bg-background">
+    <html lang="en" className="dark bg-background" suppressHydrationWarning>
       <body className="antialiased font-sans">
-        {children}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
+        <ThemeProvider>{children}</ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
